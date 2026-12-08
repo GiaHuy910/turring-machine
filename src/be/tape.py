@@ -4,7 +4,7 @@ BLANK = '_'
 class Tape:
     #khởi tạo ô từ chuỗi đầu vào để tạo tape  
     def __init__(self, word: str = ""):    
-        self.cell = list(word)
+        self.cell = list(word) if word else [BLANK]
         self.head = 0  
     #đọc ký tự: đọc ở head rồi trả về ký tự tại ô head
     
@@ -16,7 +16,9 @@ class Tape:
     #ghi ký tự sembol vào ô head
     #sembol là ký tự cần ghi
     #không trả về gì
-    def write(self, sembol: str):   
+    def write(self, sembol: str): 
+        if len(sembol) !=1:
+            raise ValueError("Lỗi: có nhiều hơn một ký tự ghi.")  
         if 0 <= self.head < len(self.cell):  
             self.cell[self.head] = sembol  
             
