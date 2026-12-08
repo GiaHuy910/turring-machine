@@ -44,7 +44,7 @@ class Tape:
         elif direction == "S":
             pass
         else:
-            raise ValueError("Sai ký tự điều hướng, cần L(Left) hoặc R(Right).")
+            raise ValueError("Sai ký tự điều hướng, cần L(Left), R(Right) hoặc S(Stay).")
         
     #Cung cấp trạng thái hiện tại của Tape  
     def shot(self):
