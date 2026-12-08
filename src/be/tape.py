@@ -87,5 +87,7 @@ def main():
     print(bang.display())
     bang.move("L")
     print(bang.display())
+    bang.move("S")
+    print(bang.display())
 if __name__ == "__main__":
         main()
