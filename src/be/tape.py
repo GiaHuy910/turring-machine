@@ -41,6 +41,8 @@ class Tape:
             self.left()
         elif direction == "R":
             self.right()
+        elif direction == "S":
+            pass
         else:
             raise ValueError("Sai ký tự điều hướng, cần L(Left) hoặc R(Right).")
         
