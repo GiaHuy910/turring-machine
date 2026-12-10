@@ -9,7 +9,6 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "automata-lib>=9.2.0",
-    "requests>=2.34.2",
 ]
 
 [project.scripts]
