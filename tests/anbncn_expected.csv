@@ -1,0 +1,24 @@
+input,expected,note
+,ACCEPT,biên: chuỗi rỗng
+abc,ACCEPT,hợp lệ n=1
+aabbcc,ACCEPT,hợp lệ n=2
+aaabbbccc,ACCEPT,hợp lệ n=3
+aaaaabbbbbccccc,ACCEPT,hợp lệ n=5
+a,REJECT,biên: chỉ có a
+b,REJECT,biên: chỉ có b
+c,REJECT,biên: chỉ có c
+ab,REJECT,thiếu c
+abcc,REJECT,thừa c
+aabbc,REJECT,thiếu c
+aabcc,REJECT,thiếu b
+abbcc,REJECT,thừa b
+acb,REJECT,sai thứ tự
+cba,REJECT,sai thứ tự
+bca,REJECT,sai thứ tự
+abcabc,REJECT,lặp khối
+aabbccc,REJECT,thừa c
+cabc,REJECT,sai thứ tự
+aabbcca,REJECT,ký tự a thừa cuối
+abd,INVALID_INPUT,ký tự ngoài bảng chữ cái
+ABC,INVALID_INPUT,ký tự ngoài bảng chữ cái
+a b c,INVALID_INPUT,chứa khoảng trắng
