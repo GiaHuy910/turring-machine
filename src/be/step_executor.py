@@ -128,74 +128,74 @@ class StepExecutor:
         )
 
 
-def run_machine(
-    tm: TMDefinition,
-    tape: Tape,
-    max_steps: int = 1000,
-    executor: StepExecutor | None = None,
-):
-    """
-    Vòng lặp chạy nhiều bước cho máy Turing, có giới hạn bước để chống lặp vô hạn.
-    Trả về dict tổng kết trạng thái dừng, số bước, output và trace.
-    """
-    if max_steps < 0:
-        raise ValueError("max_steps phải >= 0")
+# def run_machine(
+#     tm: TMDefinition,
+#     tape: Tape,
+#     max_steps: int = 1000,
+#     executor: StepExecutor | None = None,
+# ):
+#     """
+#     Vòng lặp chạy nhiều bước cho máy Turing, có giới hạn bước để chống lặp vô hạn.
+#     Trả về dict tổng kết trạng thái dừng, số bước, output và trace.
+#     """
+#     if max_steps < 0:
+#         raise ValueError("max_steps phải >= 0")
 
-    exec_engine = executor or StepExecutor(tm.lookup)
-    current_state = tm.start
-    steps_executed = 0
+#     exec_engine = executor or StepExecutor(tm.lookup)
+#     current_state = tm.start
+#     steps_executed = 0
 
-    # Nếu ngay từ trạng thái khởi đầu đã thuộc tập accept và không có luật đi ra
-    if tm.is_accept(current_state) and tm.lookup(current_state, tape.read()) is None:
-        return {
-            "status": "ACCEPTED",
-            "final_state": current_state,
-            "steps": 0,
-            "output": tape.content(),
-            "trace": exec_engine.trace,
-        }
+#     # Nếu ngay từ trạng thái khởi đầu đã thuộc tập accept và không có luật đi ra
+#     if tm.is_accept(current_state) and tm.lookup(current_state, tape.read()) is None:
+#         return {
+#             "status": "ACCEPTED",
+#             "final_state": current_state,
+#             "steps": 0,
+#             "output": tape.content(),
+#             "trace": exec_engine.trace,
+#         }
 
-    for step_index in range(1, max_steps + 1):
-        # Nếu đã vào trạng thái accept và không còn luật chuyển tiếp thì dừng ACCEPTED
-        if tm.is_accept(current_state) and tm.lookup(current_state, tape.read()) is None:
-            return {
-                "status": "ACCEPTED",
-                "final_state": current_state,
-                "steps": steps_executed,
-                "output": tape.content(),
-                "trace": exec_engine.trace,
-            }
+#     for step_index in range(1, max_steps + 1):
+#         # Nếu đã vào trạng thái accept và không còn luật chuyển tiếp thì dừng ACCEPTED
+#         if tm.is_accept(current_state) and tm.lookup(current_state, tape.read()) is None:
+#             return {
+#                 "status": "ACCEPTED",
+#                 "final_state": current_state,
+#                 "steps": steps_executed,
+#                 "output": tape.content(),
+#                 "trace": exec_engine.trace,
+#             }
 
-        result = exec_engine.step(step_index, tape, current_state)
-        steps_executed = step_index
-        current_state = result["next_state"]
+#         result = exec_engine.step(step_index, tape, current_state)
+#         steps_executed = step_index
+#         current_state = result["next_state"]
 
-        # Nhánh 5a: không có luật chuyển -> máy dừng (halt)
-        if not result["has_transition"]:
-            status = "ACCEPTED" if tm.is_accept(current_state) else "HALTED_NO_TRANSITION"
-            return {
-                "status": status,
-                "final_state": current_state,
-                "steps": steps_executed,
-                "output": tape.content(),
-                "trace": exec_engine.trace,
-            }
+#         # Nhánh 5a: không có luật chuyển -> máy dừng (halt)
+#         if not result["has_transition"]:
+#             status = "ACCEPTED" if tm.is_accept(current_state) else "HALTED_NO_TRANSITION"
+#             return {
+#                 "status": status,
+#                 "final_state": current_state,
+#                 "steps": steps_executed,
+#                 "output": tape.content(),
+#                 "trace": exec_engine.trace,
+#             }
 
-        # Nếu vừa chuyển sang trạng thái accept và không còn luật nào nữa
-        if tm.is_accept(current_state) and tm.lookup(current_state, tape.read()) is None:
-            return {
-                "status": "ACCEPTED",
-                "final_state": current_state,
-                "steps": steps_executed,
-                "output": tape.content(),
-                "trace": exec_engine.trace,
-            }
+#         # Nếu vừa chuyển sang trạng thái accept và không còn luật nào nữa
+#         if tm.is_accept(current_state) and tm.lookup(current_state, tape.read()) is None:
+#             return {
+#                 "status": "ACCEPTED",
+#                 "final_state": current_state,
+#                 "steps": steps_executed,
+#                 "output": tape.content(),
+#                 "trace": exec_engine.trace,
+#             }
 
-    # Chạm ngưỡng max_steps -> ngắt để chống lặp vô hạn (ví dụ bài toán ping-pong / loop)
-    return {
-        "status": "MAX_STEPS_EXCEEDED",
-        "final_state": current_state,
-        "steps": steps_executed,
-        "output": tape.content(),
-        "trace": exec_engine.trace,
-    }
+#     # Chạm ngưỡng max_steps -> ngắt để chống lặp vô hạn (ví dụ bài toán ping-pong / loop)
+#     return {
+#         "status": "MAX_STEPS_EXCEEDED",
+#         "final_state": current_state,
+#         "steps": steps_executed,
+#         "output": tape.content(),
+#         "trace": exec_engine.trace,
+#     }
