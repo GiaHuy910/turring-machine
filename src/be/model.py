@@ -23,13 +23,14 @@ class Transition(NamedTuple):
 
 class TMDefinition:
     def __init__(self, states, input_alphabet, tape_alphabet, start, accept, delta,
-                 blank=BLANK, name=""):
+                 blank=BLANK, name="", reject=()):
         self.name = name
         self.states = set(states)
         self.input_alphabet = set(input_alphabet)
         self.tape_alphabet = set(tape_alphabet)
         self.start = start
         self.accept = set(accept)
+        self.reject = set(reject)
         self.blank = blank
         self.delta = {}
         errors = []
@@ -49,6 +50,10 @@ class TMDefinition:
             e.append(f"Trạng thái đầu {self.start!r} không thuộc Q")
         if not self.accept:
             e.append("Tập trạng thái kết thúc F rỗng")
+        if not self.reject <= self.states:
+            e.append(f"Tập reject chứa state không thuộc Q: {sorted(self.reject - self.states)}")
+        if self.accept & self.reject:
+            e.append(f"State vừa accept vừa reject: {sorted(self.accept & self.reject)}")
         if not self.accept <= self.states:
             e.append(f"F chứa state không thuộc Q: {sorted(self.accept - self.states)}")
         if self.blank not in self.tape_alphabet:
@@ -61,8 +66,8 @@ class TMDefinition:
             where = f"Luật ({state}, {symbol}) -> {tuple(t)}"
             if state not in self.states:
                 e.append(f"{where}: state nguồn không thuộc Q")
-            if state in self.accept:
-                e.append(f"{where}: state kết thúc không được có luật đi ra")
+            if state in self.accept or state in self.reject:
+                e.append(f"{where}: state kết thúc (accept/reject) không được có luật đi ra")
             if symbol not in self.tape_alphabet:
                 e.append(f"{where}: ký hiệu đọc không thuộc bảng chữ cái băng")
             if t.next_state not in self.states:
@@ -81,6 +86,9 @@ class TMDefinition:
 
     def is_accept(self, state):
         return state in self.accept
+
+    def is_reject(self, state):
+        return state in self.reject
 
     def invalid_symbols(self, word):
         """Các ký tự của word không thuộc bảng chữ cái đầu vào (rỗng nếu hợp lệ)."""
