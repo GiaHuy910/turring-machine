@@ -1,13 +1,9 @@
-"""TV2: module State & Transition (mô hình hình thức của máy Turing).
+#M = (Q, Sigma, Gamma, delta, q0, blank, F)
+#  Q       -> states            Sigma -> input_alphabet
+#  Gamma   -> tape_alphabet     q0    -> start
+#  blank   -> blank             F     -> accept
+#  delta   -> delta: {(state, symbol): Transition(next_state, write, move)}
 
-M = (Q, Sigma, Gamma, delta, q0, blank, F)
-  Q       -> states            Sigma -> input_alphabet
-  Gamma   -> tape_alphabet     q0    -> start
-  blank   -> blank             F     -> accept
-  delta   -> delta: {(state, symbol): Transition(next_state, write, move)}
-
-Module chỉ LƯU và TRA CỨU. Không chạy máy (step/run là việc của TV3).
-"""
 from typing import NamedTuple
 
 from .tape import BLANK
@@ -18,7 +14,7 @@ MOVES = ("L", "R", "S")
 class Transition(NamedTuple):
     next_state: str
     write: str
-    move: str  # "L", "R" hoặc "S"
+    move: str 
 
 
 class TMDefinition:
@@ -44,7 +40,6 @@ class TMDefinition:
             raise ValueError("Cấu hình máy không hợp lệ:\n- " + "\n- ".join(errors))
 
     def validate(self):
-        """Trả về danh sách lỗi cấu hình (rỗng nếu hợp lệ)."""
         e = []
         if self.start not in self.states:
             e.append(f"Trạng thái đầu {self.start!r} không thuộc Q")
@@ -78,10 +73,8 @@ class TMDefinition:
                 e.append(f"{where}: hướng {t.move!r} không hợp lệ (cần L, R hoặc S)")
         return e
 
-    # ---- Giao diện công khai cho TV3 / TV4 ----
     def lookup(self, state, symbol):
-        """Tra luật theo (state hiện tại, ký hiệu đang đọc).
-        Trả về Transition(next_state, write, move) hoặc None nếu không có luật."""
+        # Trả về Transition(next_state, write, move) hoặc None nếu không có luật."""
         return self.delta.get((state, symbol))
 
     def is_accept(self, state):
@@ -91,10 +84,10 @@ class TMDefinition:
         return state in self.reject
 
     def invalid_symbols(self, word):
-        """Các ký tự của word không thuộc bảng chữ cái đầu vào (rỗng nếu hợp lệ)."""
+        # Các ký tự của word không thuộc bảng chữ cái đầu vào (rỗng nếu hợp lệ).
         return sorted(set(word) - self.input_alphabet)
 
     def transitions(self):
-        """Duyệt toàn bộ luật: (state, symbol, Transition). Dùng để vẽ sơ đồ/bảng."""
+        # Duyệt toàn bộ luật: (state, symbol, Transition). Dùng để vẽ sơ đồ/bảng.
         for (state, symbol), t in sorted(self.delta.items()):
             yield state, symbol, t
