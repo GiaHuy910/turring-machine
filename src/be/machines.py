@@ -1,9 +1,4 @@
-"""Máy minh họa 1: nhận diện ngôn ngữ L = { a^n b^n c^n | n >= 0 }.
-
-Ý tưởng: mỗi lượt đánh dấu một a->X, một b->Y, một c->Z rồi quay về X đầu tiên.
-Hết a thì kiểm tra phần còn lại chỉ gồm Y, Z rồi chấp nhận.
-Giả định: n >= 0 (chuỗi rỗng được chấp nhận). Muốn n >= 1 thì bỏ luật ("q0", BLANK).
-"""
+# machine chỉ để thêm máy thử, không có ý nghĩa báo cáo
 from .model import TMDefinition
 from .tape import BLANK
 
