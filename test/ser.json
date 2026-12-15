@@ -1,0 +1,67 @@
+{
+  "name": "canvas_tm",
+  "states": [
+    "q0",
+    "q1",
+    "q2"
+  ],
+  "input_alphabet": [
+    "0",
+    "1"
+  ],
+  "tape_alphabet": [
+    "0",
+    "1",
+    "_"
+  ],
+  "start": "q0",
+  "accept": [
+    "q2"
+  ],
+  "reject": [],
+  "blank": "_",
+  "delta": [
+    {
+      "state": "q0",
+      "symbol": "0",
+      "next_state": "q2",
+      "write": "1",
+      "move": "L"
+    },
+    {
+      "state": "q0",
+      "symbol": "1",
+      "next_state": "q1",
+      "write": "0",
+      "move": "R"
+    },
+    {
+      "state": "q1",
+      "symbol": "0",
+      "next_state": "q1",
+      "write": "0",
+      "move": "S"
+    },
+    {
+      "state": "q1",
+      "symbol": "1",
+      "next_state": "q2",
+      "write": "1",
+      "move": "R"
+    }
+  ],
+  "positions": {
+    "q0": [
+      321.0,
+      268.0
+    ],
+    "q1": [
+      456.0,
+      445.0
+    ],
+    "q2": [
+      567.0,
+      261.0
+    ]
+  }
+}
