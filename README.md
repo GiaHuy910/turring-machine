@@ -21,20 +21,24 @@ Cài các dependency theo `uv.lock`:
 uv sync
 ```
 
-Chạy dự án:
+## Chạy test
+
+- test nhanh
+
+```bash
+uv run pytest
+```
+
+- In ra chi tiết
+
+```bash
+uv run --with pytest pytest -v -s
+```
+
+## Chạy giao diện chính
 
 ```bash
 uv run be
 ```
 
 `uv sync` tự tạo môi trường ảo `.venv`; không cần kích hoạt thủ công.
-
-## Thêm dependency
-
-Ví dụ thêm thư viện `requests`:
-
-```bash
-uv add requests
-```
-
-Thay `requests` bằng tên thư viện cần thêm. `uv add` sẽ cập nhật `pyproject.toml`, `uv.lock` và môi trường ảo.
