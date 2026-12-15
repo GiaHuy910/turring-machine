@@ -1,2 +1,4 @@
 def main() -> None:
-    print("Hello from be!")
+    from be.main import main as run
+
+    run()

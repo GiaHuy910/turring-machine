@@ -1,0 +1,99 @@
+{
+  "name": "0^n 1^m (n,m>0)",
+  "states": [
+    "q0",
+    "q1",
+    "q2",
+    "q3",
+    "q4"
+  ],
+  "input_alphabet": [
+    "0",
+    "1"
+  ],
+  "tape_alphabet": [
+    "0",
+    "1",
+    "_"
+  ],
+  "start": "q0",
+  "accept": [
+    "q3"
+  ],
+  "reject": [
+    "q4"
+  ],
+  "blank": "_",
+  "delta": [
+    {
+      "state": "q0",
+      "symbol": "0",
+      "next_state": "q1",
+      "write": "0",
+      "move": "R"
+    },
+    {
+      "state": "q0",
+      "symbol": "1",
+      "next_state": "q4",
+      "write": "1",
+      "move": "S"
+    },
+    {
+      "state": "q0",
+      "symbol": "_",
+      "next_state": "q4",
+      "write": "_",
+      "move": "S"
+    },
+    {
+      "state": "q1",
+      "symbol": "0",
+      "next_state": "q1",
+      "write": "0",
+      "move": "R"
+    },
+    {
+      "state": "q1",
+      "symbol": "1",
+      "next_state": "q2",
+      "write": "1",
+      "move": "R"
+    },
+    {
+      "state": "q1",
+      "symbol": "_",
+      "next_state": "q4",
+      "write": "_",
+      "move": "S"
+    },
+    {
+      "state": "q2",
+      "symbol": "1",
+      "next_state": "q2",
+      "write": "1",
+      "move": "R"
+    },
+    {
+      "state": "q2",
+      "symbol": "0",
+      "next_state": "q4",
+      "write": "0",
+      "move": "S"
+    },
+    {
+      "state": "q2",
+      "symbol": "_",
+      "next_state": "q3",
+      "write": "_",
+      "move": "S"
+    }
+  ],
+  "positions": {
+    "q0": [120.0, 220.0],
+    "q1": [260.0, 220.0],
+    "q2": [400.0, 220.0],
+    "q3": [540.0, 150.0],
+    "q4": [540.0, 290.0]
+  }
+}
