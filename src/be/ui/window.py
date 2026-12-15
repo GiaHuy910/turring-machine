@@ -201,7 +201,7 @@ def _draw_tool_icon(
         pygame.draw.circle(screen, fg, (cx, cy), 5, 2)
 
 
-def run_ui(width: int = 1200, height: int = 800) -> None:
+def run_ui(width: int = 1000, height: int = 700) -> None:
     pygame.init()
 
     screen = pygame.display.set_mode((width, height))
