@@ -1,0 +1,202 @@
+{
+  "name": "1^n 2 3^m (n>=m>=1)",
+  "states": [
+    "q0",
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6",
+    "q7",
+    "q8",
+    "q9"
+  ],
+  "input_alphabet": [
+    "1",
+    "2",
+    "3"
+  ],
+  "tape_alphabet": [
+    "1",
+    "2",
+    "3",
+    "_",
+    "x",
+    "y"
+  ],
+  "start": "q0",
+  "accept": [
+    "q8"
+  ],
+  "reject": [],
+  "blank": "_",
+  "delta": [
+    {
+      "state": "q0",
+      "symbol": "1",
+      "next_state": "q2",
+      "write": "1",
+      "move": "S"
+    },
+    {
+      "state": "q1",
+      "symbol": "1",
+      "next_state": "q2",
+      "write": "1",
+      "move": "S"
+    },
+    {
+      "state": "q1",
+      "symbol": "2",
+      "next_state": "q7",
+      "write": "2",
+      "move": "R"
+    },
+    {
+      "state": "q1",
+      "symbol": "x",
+      "next_state": "q1",
+      "write": "x",
+      "move": "R"
+    },
+    {
+      "state": "q2",
+      "symbol": "1",
+      "next_state": "q3",
+      "write": "x",
+      "move": "R"
+    },
+    {
+      "state": "q3",
+      "symbol": "1",
+      "next_state": "q3",
+      "write": "1",
+      "move": "R"
+    },
+    {
+      "state": "q3",
+      "symbol": "2",
+      "next_state": "q4",
+      "write": "2",
+      "move": "R"
+    },
+    {
+      "state": "q4",
+      "symbol": "3",
+      "next_state": "q5",
+      "write": "y",
+      "move": "R"
+    },
+    {
+      "state": "q4",
+      "symbol": "y",
+      "next_state": "q9",
+      "write": "y",
+      "move": "R"
+    },
+    {
+      "state": "q5",
+      "symbol": "3",
+      "next_state": "q5",
+      "write": "3",
+      "move": "R"
+    },
+    {
+      "state": "q5",
+      "symbol": "_",
+      "next_state": "q6",
+      "write": "_",
+      "move": "L"
+    },
+    {
+      "state": "q6",
+      "symbol": "1",
+      "next_state": "q6",
+      "write": "1",
+      "move": "L"
+    },
+    {
+      "state": "q6",
+      "symbol": "2",
+      "next_state": "q6",
+      "write": "2",
+      "move": "L"
+    },
+    {
+      "state": "q6",
+      "symbol": "3",
+      "next_state": "q6",
+      "write": "3",
+      "move": "L"
+    },
+    {
+      "state": "q6",
+      "symbol": "_",
+      "next_state": "q1",
+      "write": "_",
+      "move": "R"
+    },
+    {
+      "state": "q6",
+      "symbol": "x",
+      "next_state": "q6",
+      "write": "x",
+      "move": "L"
+    },
+    {
+      "state": "q6",
+      "symbol": "y",
+      "next_state": "q6",
+      "write": "y",
+      "move": "L"
+    },
+    {
+      "state": "q7",
+      "symbol": "_",
+      "next_state": "q8",
+      "write": "_",
+      "move": "S"
+    },
+    {
+      "state": "q7",
+      "symbol": "y",
+      "next_state": "q7",
+      "write": "y",
+      "move": "R"
+    },
+    {
+      "state": "q9",
+      "symbol": "3",
+      "next_state": "q5",
+      "write": "y",
+      "move": "R"
+    },
+    {
+      "state": "q9",
+      "symbol": "_",
+      "next_state": "q8",
+      "write": "_",
+      "move": "S"
+    },
+    {
+      "state": "q9",
+      "symbol": "y",
+      "next_state": "q9",
+      "write": "y",
+      "move": "R"
+    }
+  ],
+  "positions": {
+    "q0": [100.0, 140.0],
+    "q1": [225.0, 140.0],
+    "q2": [350.0, 140.0],
+    "q3": [475.0, 140.0],
+    "q4": [600.0, 140.0],
+    "q5": [100.0, 255.0],
+    "q6": [225.0, 255.0],
+    "q7": [350.0, 255.0],
+    "q8": [475.0, 255.0],
+    "q9": [600.0, 255.0]
+  }
+}
