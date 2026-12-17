@@ -862,19 +862,35 @@ def run_ui(width: int = 1000, height: int = 700) -> None:
         screen.blit(status_surf, (150, bottom_top + 10))
 
         cell_w, cell_h = 36, 36
-        tape_cells = 14
         tape_start_x = 14
         tape_y = bottom_top + 42
         tape_source = (
             sim_tape
             if sim_tape
-            else (list(get_active_word()) if get_active_word() else [])
+            else (list(get_active_word()) if get_active_word() else [BLANK])
         )
 
-        for i in range(tape_cells):
-            cx = tape_start_x + i * cell_w
+        # Tự tính số ô hiển thị được theo chiều rộng cửa sổ
+        avail_w = max(cell_w, width - tape_start_x - 28)
+        visible_cells = max(1, avail_w // cell_w)
+
+        # Dịch cửa sổ băng (view_start) sao cho sim_head_pos luôn nằm trong khung nhìn
+        half_win = visible_cells // 2
+        if len(tape_source) <= visible_cells and 0 <= sim_head_pos < len(tape_source):
+            view_start = 0
+        else:
+            view_start = sim_head_pos - half_win
+            # Tránh dư quá nhiều ô trắng nếu dữ liệu ngắn hơn khung nhìn
+            max_start = max(0, len(tape_source) - visible_cells)
+            if sim_head_pos < len(tape_source):
+                view_start = min(view_start, max_start)
+
+        for slot in range(visible_cells):
+            tape_idx = view_start + slot
+            cx = tape_start_x + slot * cell_w
             rect_cell = pygame.Rect(cx, tape_y, cell_w, cell_h)
-            is_head = i == sim_head_pos
+            is_head = tape_idx == sim_head_pos
+
             pygame.draw.rect(
                 screen,
                 (254, 240, 138) if is_head else (255, 255, 255),
@@ -886,13 +902,32 @@ def run_ui(width: int = 1000, height: int = 700) -> None:
                 rect_cell,
                 2 if is_head else 1,
             )
-            ch = tape_source[i] if i < len(tape_source) else BLANK
+
+            ch = (
+                tape_source[tape_idx]
+                if 0 <= tape_idx < len(tape_source)
+                else BLANK
+            )
             ch_surf = font.render(ch, True, (15, 23, 42))
             screen.blit(
                 ch_surf,
                 (
                     rect_cell.centerx - ch_surf.get_width() // 2,
                     rect_cell.centery - ch_surf.get_height() // 2,
+                ),
+            )
+
+        # Gợi ý trực quan nếu còn ô băng ở bên trái hoặc bên phải khung nhìn
+        if view_start > 0:
+            left_more = font.render("<", True, (100, 116, 139))
+            screen.blit(left_more, (4, tape_y + cell_h // 2 - left_more.get_height() // 2))
+        if view_start + visible_cells < len(tape_source):
+            right_more = font.render(">", True, (100, 116, 139))
+            screen.blit(
+                right_more,
+                (
+                    tape_start_x + visible_cells * cell_w + 4,
+                    tape_y + cell_h // 2 - right_more.get_height() // 2,
                 ),
             )
 
